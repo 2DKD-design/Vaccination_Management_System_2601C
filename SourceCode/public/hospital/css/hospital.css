@@ -1,0 +1,26 @@
+/* Hospital portal theme: reuses the Admin styles, swaps the accent to teal. */
+.hospital-project {
+  --ui-primary: #0f8b8d;
+  --ui-primary-dark: #0b6e70;
+  --ui-primary-soft: #e3f4f4;
+  --sb-active-bg: linear-gradient(135deg, #0f8b8d, #2aa6a1);
+  --sb-active-shadow: 0 6px 14px rgba(15, 139, 141, 0.28);
+}
+.hospital-project .nav-header { background: var(--ui-primary-dark); }
+.hospital-project .nav-control.mobile-sidebar-toggle:hover,
+.hospital-project .nav-control.mobile-sidebar-toggle:focus { background: #cdeaea; }
+.hospital-project .form-control:focus { box-shadow: 0 0 0 0.2rem rgba(15, 139, 141, 0.16); }
+.hospital-project .page-link { color: var(--ui-primary); }
+.hospital-project .page-item.active .page-link { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+.hospital-project .badge-info { background-color: #3b82c4; color: #fff; }
+.hospital-project .hp-facility { margin-left: 0.25rem; }
+.hospital-project .hp-toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+.hospital-project .hp-toolbar .form-control { max-width: 320px; }
+.hospital-project .hp-toolbar .hp-filter { max-width: 200px; }
+.hospital-project .hp-alert-row { border-top: 1px solid var(--ui-border); padding: 0.8rem 0; }
+.hospital-project .hp-alert-row:first-of-type { border-top: 0; }
+.hospital-project td > strong:only-child { white-space: nowrap; }
+.hospital-project .hp-empty { padding: 1rem 0 0; }
+.hospital-project .hp-toast { background: #1d2b36; border-radius: 10px; bottom: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,.2);
+  color: #fff; font-weight: 600; padding: 0.8rem 1.1rem; position: fixed; right: 1.5rem; z-index: 2000; }
+@media (max-width: 575.98px) { .hospital-project .hp-facility { display: none; } }

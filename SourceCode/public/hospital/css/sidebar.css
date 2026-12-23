@@ -1,0 +1,401 @@
+/* ==========================================================================
+   Sidebar, brand header offsets and layout width — single source of truth.
+   Loaded after admin.css. Scoped to .admin-project.
+
+   States (classes are set on #main-wrapper by js/sidebar.js):
+     (none)        desktop, expanded: full menu with collapsible groups
+     .is-rail      icon rail: desktop "collapsed", or phones/tablets with the drawer closed
+     .sidebar-open phones/tablets: full menu shown as an overlay drawer
+   ========================================================================== */
+
+.admin-project {
+  --sb-width: 15.1875rem;
+  --sb-rail: 3.75rem;
+  --sb-top: 5rem;
+  --sb-drawer: min(17.5rem, 85vw);
+  --sb-ink: #566074;
+  --sb-ink-soft: #667085;
+  --sb-icon: #8b95a7;
+  --sb-active-bg: linear-gradient(135deg, var(--ui-primary), #7b83f5);
+  --sb-active-shadow: 0 6px 14px rgba(93, 103, 232, 0.28);
+}
+
+/* One variable drives every offset, so header / content / footer never drift */
+.admin-project #main-wrapper.is-rail {
+  --sb-width: var(--sb-rail);
+}
+
+@media (max-width: 991.98px) {
+  .admin-project #main-wrapper {
+    --sb-width: var(--sb-rail);
+  }
+}
+
+/* ---------- Layout offsets ---------- */
+.admin-project .nav-header {
+  overflow: hidden;
+  width: var(--sb-width);
+}
+
+.admin-project #main-wrapper.is-rail .nav-header .brand-title {
+  display: none;
+}
+
+/* Expanded brand headers show only the full name; the rail keeps the abbreviation. */
+.admin-project #main-wrapper:not(.is-rail) .nav-header .logo-abbr {
+  display: none;
+}
+
+.admin-project #main-wrapper.is-rail .nav-header .logo-abbr {
+  display: inline-block;
+}
+
+.admin-project .header.admin-header {
+  left: var(--sb-width);
+  margin-left: 0;
+  right: 0;
+  width: auto;
+}
+
+.admin-project .content-body {
+  margin-left: var(--sb-width);
+}
+
+.admin-project .footer {
+  margin-left: var(--sb-width);
+  padding-left: 0;
+}
+
+@media (max-width: 991.98px) {
+  .admin-project .nav-header .brand-title {
+    display: none;
+  }
+
+  .admin-project #main-wrapper.sidebar-open .nav-header .brand-title {
+    display: inline;
+  }
+
+  .admin-project #main-wrapper.sidebar-open .nav-header .logo-abbr {
+    display: none;
+  }
+}
+
+/* Animate only after first paint, so a remembered "collapsed" state doesn't slide in on load */
+.admin-project #main-wrapper.sidebar-ready .nav-header,
+.admin-project #main-wrapper.sidebar-ready .nk-sidebar {
+  transition: width 0.25s ease;
+}
+
+.admin-project #main-wrapper.sidebar-ready .header.admin-header {
+  transition: left 0.25s ease;
+}
+
+.admin-project #main-wrapper.sidebar-ready .content-body,
+.admin-project #main-wrapper.sidebar-ready .footer {
+  transition: margin-left 0.25s ease;
+}
+
+/* ---------- Sidebar panel ---------- */
+.admin-project .nk-sidebar {
+  background: #fff;
+  border-right: 1px solid var(--ui-border);
+  bottom: 0;
+  height: auto;
+  left: 0;
+  overflow: hidden;
+  padding: 0;
+  position: fixed;
+  top: var(--sb-top);
+  width: var(--sb-width);
+  z-index: 99;
+}
+
+.admin-project .nk-sidebar .nk-nav-scroll {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #cbd3e1 transparent;
+  scrollbar-width: thin;
+}
+
+.admin-project .nk-sidebar .nk-nav-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-project .nk-sidebar .nk-nav-scroll::-webkit-scrollbar-thumb {
+  background: #cbd3e1;
+  border-radius: 999px;
+}
+
+.admin-project .nk-sidebar .metismenu {
+  background: transparent;
+  gap: 0.2rem;
+  padding: 0.9rem 0.75rem 2rem;
+}
+
+.admin-project .nk-sidebar .metismenu ul {
+  background: transparent;
+}
+
+.admin-project .nk-sidebar .metismenu > li {
+  margin: 0;
+}
+
+/* ---------- Top-level rows: Dashboard + group headers ---------- */
+.admin-project .nk-sidebar .metismenu > li > a {
+  align-items: center;
+  background: transparent;
+  border-radius: 10px;
+  color: var(--sb-ink);
+  display: flex;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.7rem;
+  line-height: 1.25;
+  min-height: 2.75rem;
+  padding: 0.55rem 2.25rem 0.55rem 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.admin-project .nk-sidebar .metismenu > li.nav-item > a {
+  padding-right: 0.85rem;
+}
+
+.admin-project .nk-sidebar .metismenu > li > a .menu-icon {
+  color: var(--sb-icon) !important;
+  flex: none;
+  font-size: 1.05rem;
+  padding: 0;
+  text-align: center;
+  width: 1.25rem;
+}
+
+.admin-project .nk-sidebar .metismenu > li > a .nav-text {
+  color: inherit;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.admin-project .nk-sidebar .metismenu > li > a:hover,
+.admin-project .nk-sidebar .metismenu > li > a:focus-visible {
+  background: var(--ui-primary-soft);
+  color: var(--ui-primary);
+}
+
+.admin-project .nk-sidebar .metismenu > li > a:hover .menu-icon,
+.admin-project .nk-sidebar .metismenu > li > a:focus-visible .menu-icon {
+  color: var(--ui-primary) !important;
+}
+
+/* A group that contains the current page: tinted header (the page itself gets the solid pill) */
+.admin-project .nk-sidebar .metismenu > li.has-current > a {
+  background: var(--ui-primary-soft);
+  color: var(--ui-primary-dark);
+}
+
+.admin-project .nk-sidebar .metismenu > li.has-current > a .menu-icon {
+  color: var(--ui-primary) !important;
+}
+
+/* Current page: solid pill, white text — same treatment at every level */
+.admin-project .nk-sidebar .metismenu a[aria-current="page"],
+.admin-project .nk-sidebar .metismenu > li > a[aria-current="page"]:hover {
+  background: var(--sb-active-bg);
+  box-shadow: var(--sb-active-shadow);
+  color: #fff;
+}
+
+.admin-project .nk-sidebar .metismenu a[aria-current="page"] .menu-icon,
+.admin-project .nk-sidebar .metismenu > li > a[aria-current="page"]:hover .menu-icon {
+  color: #fff !important;
+}
+
+.admin-project .nk-sidebar .metismenu a:focus-visible {
+  outline: 2px solid rgba(93, 103, 232, 0.5);
+  outline-offset: -2px;
+}
+
+/* Chevron */
+.admin-project .nk-sidebar .metismenu .has-arrow::after {
+  border-color: #98a2b3;
+  height: 0.45rem;
+  right: 1.1rem;
+  width: 0.45rem;
+}
+
+.admin-project .nk-sidebar .metismenu > li.has-current > a.has-arrow::after,
+.admin-project .nk-sidebar .metismenu > li > a.has-arrow:hover::after {
+  border-color: var(--ui-primary);
+}
+
+/* ---------- Sub-menus ---------- */
+.admin-project .nk-sidebar .metismenu .nav-sub.collapse:not(.in):not(.collapsing) {
+  display: none;
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub.collapse.in {
+  display: block;
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub {
+  border-left: 2px solid var(--ui-border);
+  margin: 0.2rem 0 0.4rem 1.45rem;
+  padding: 0.1rem 0 0.1rem 0.6rem;
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub > li {
+  margin: 0.12rem 0;
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub > li > a {
+  background: transparent;
+  border-radius: 8px;
+  color: var(--sb-ink-soft);
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 0.5rem 0.8rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub > li > a:hover,
+.admin-project .nk-sidebar .metismenu .nav-sub > li > a:focus-visible {
+  background: var(--ui-primary-soft);
+  color: var(--ui-primary);
+}
+
+.admin-project .nk-sidebar .metismenu .nav-sub > li > a[aria-current="page"] {
+  background: var(--sb-active-bg);
+  color: #fff;
+}
+
+/* Heading shown only inside the rail flyout */
+.admin-project .nk-sidebar .metismenu .nav-sub-title {
+  display: none;
+}
+
+/* ---------- Icon rail (desktop collapsed / small screens with drawer closed) ---------- */
+.admin-project #main-wrapper.is-rail .nk-sidebar,
+.admin-project #main-wrapper.is-rail .nk-sidebar .nk-nav-scroll {
+  overflow: visible;
+}
+
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu {
+  padding: 0.9rem 0.35rem 2rem;
+}
+
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li > a {
+  justify-content: center;
+  padding: 0;
+}
+
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li > a .nav-text,
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu .has-arrow::after {
+  display: none;
+}
+
+/* Label tooltip for the single-link row (Dashboard) */
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-item > a:hover .nav-text,
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-item > a:focus-visible .nav-text {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--ui-border), 0 8px 20px rgba(45, 55, 72, 0.14);
+  color: var(--ui-primary);
+  display: inline-block;
+  flex: none;
+  left: calc(var(--sb-rail) + 0.3rem);
+  padding: 0.4rem 0.7rem;
+  pointer-events: none;
+  position: fixed;
+  top: auto;
+  white-space: nowrap;
+  z-index: 1100;
+}
+
+/* Groups open as a floating card beside the rail */
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-group > .nav-sub {
+  display: none !important;
+}
+
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-group:hover > .nav-sub,
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-group:focus-within > .nav-sub {
+  background: #fff;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(45, 55, 72, 0.16);
+  display: block !important;
+  height: auto !important; /* metisMenu leaves an inline height on lists it has closed */
+  left: calc(var(--sb-rail) + 0.25rem);
+  margin: 0;
+  min-width: 13.5rem;
+  padding: 0.45rem;
+  position: fixed;
+  top: var(--flyout-top, 5.5rem);
+  z-index: 1100;
+}
+
+/* Invisible bridge so the pointer can cross the gap between icon and card */
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu > li.nav-group > .nav-sub::before {
+  bottom: 0;
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 0;
+  width: 0.75rem;
+}
+
+.admin-project #main-wrapper.is-rail .nk-sidebar .metismenu .nav-sub-title {
+  color: #98a2b3;
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.7rem 0.45rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Phones / tablets: rail by default, overlay drawer when opened ---------- */
+.admin-project .sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .admin-project #main-wrapper.sidebar-open .nk-sidebar {
+    box-shadow: 0 14px 40px rgba(17, 27, 39, 0.22);
+    width: var(--sb-drawer);
+    z-index: 1000;
+  }
+
+  .admin-project .sidebar-backdrop {
+    background: rgba(17, 27, 39, 0.42);
+    border: 0;
+    display: block;
+    inset: var(--sb-top) 0 0;
+    opacity: 0;
+    padding: 0;
+    position: fixed;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    visibility: hidden;
+    z-index: 98;
+  }
+
+  .admin-project #main-wrapper.sidebar-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-project #main-wrapper.sidebar-ready .nav-header,
+  .admin-project #main-wrapper.sidebar-ready .nk-sidebar,
+  .admin-project #main-wrapper.sidebar-ready .header.admin-header,
+  .admin-project #main-wrapper.sidebar-ready .content-body,
+  .admin-project #main-wrapper.sidebar-ready .footer,
+  .admin-project .nk-sidebar .metismenu a {
+    transition: none;
+  }
+}

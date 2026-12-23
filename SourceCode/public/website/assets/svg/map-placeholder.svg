@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" role="img" aria-labelledby="hchaMapTitle hchaMapDesc">
+  <title id="hchaMapTitle">Karachi coverage map placeholder</title>
+  <desc id="hchaMapDesc">An abstract, non-geographic placeholder illustration of seven Karachi districts. Replace with a licensed map before launch.</desc>
+  <rect width="420" height="300" rx="10" fill="#F7F3EC"/>
+  <rect x="0.5" y="0.5" width="419" height="299" rx="10" fill="none" stroke="#E2DACB"/>
+  <!-- Abstract district blocks; intentionally not a real map. -->
+  <g stroke="#F7F3EC" stroke-width="3">
+    <path d="M44 54h96v72H44z" fill="#CFE0D5"/>
+    <path d="M140 54h110v46H140z" fill="#DCE5EA"/>
+    <path d="M250 54h126v92H250z" fill="#E6D8C4"/>
+    <path d="M44 126h96v120H44z" fill="#D8E2D9"/>
+    <path d="M140 100h110v66H140z" fill="#E7E0D2"/>
+    <path d="M140 166h56v80h-56z" fill="#D5E3EA"/>
+    <path d="M196 166h110v80H196z" fill="#EADFCC"/>
+    <path d="M306 146h70v100h-70z" fill="#DDE6DC"/>
+    <path d="M250 146h56v20h-56z" fill="#E2D9CA"/>
+  </g>
+  <g font-family="'Source Sans 3', 'Segoe UI', sans-serif" font-size="11" fill="#5B6770" text-anchor="middle">
+    <text x="92" y="92">West</text>
+    <text x="195" y="80">Central</text>
+    <text x="313" y="102">East</text>
+    <text x="92" y="188">South</text>
+    <text x="195" y="136">Korangi</text>
+    <text x="168" y="208">Malir</text>
+    <text x="251" y="208">Keamari</text>
+  </g>
+  <g transform="translate(304 178)">
+    <path d="M14 0c7.7 0 14 6.1 14 13.7C28 24 14 38 14 38S0 24 0 13.7C0 6.1 6.3 0 14 0Z" fill="#1F4E5F"/>
+    <circle cx="14" cy="13.5" r="5" fill="#F7F3EC"/>
+  </g>
+  <text x="210" y="278" text-anchor="middle" font-family="'Source Sans 3', 'Segoe UI', sans-serif" font-size="12" fill="#5B6770">Map placeholder — not to scale</text>
+</svg>

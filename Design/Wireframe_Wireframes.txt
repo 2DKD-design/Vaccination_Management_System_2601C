@@ -1,0 +1,62 @@
+VACCINATION MANAGEMENT SYSTEM - WIREFRAME NOTES
+
+This text file provides a simple wireframe reference. Browser screenshots in the Screenshots folder show the implemented desktop layouts.
+
+1. PUBLIC HOME PAGE
+Header: logo, navigation, login/register
+Hero: title, description, "Find a Vaccination Point" button
+Search panel: district, vaccine, search button
+Content: reach statistics, how it works, partner hospitals, FAQ and footer
+
+2. PARENT LOGIN
+Header: logo and public navigation
+Main panel: email, password, remember checkbox, sign-in button
+Side panel: benefits and hospital sign-in link
+
+3. PARENT DASHBOARD
+Top header: logo, notifications, menu
+Profile summary card
+Children cards and appointment status
+Notification list
+Upcoming vaccination schedule
+
+4. PARENT APPOINTMENT REQUEST
+Breadcrumb
+Hospital name
+Existing child selection or new child fields
+Vaccine selection
+Preferred date and time
+Submission button
+Before-visit guidance panel
+
+5. HOSPITAL DASHBOARD
+Left navigation
+Top header and hospital name
+Upcoming appointment summary cards
+Pending request summary
+Vaccine stock alerts
+Recent booking table
+
+6. HOSPITAL STOCK PAGE
+Left navigation
+Stock table
+Vaccine, quantity, doses used, remaining doses, expiration date
+Stock update form
+
+7. ADMIN DASHBOARD
+Left navigation
+KPI cards: parents, children, hospitals, pending requests
+Recent requests table
+Recent stock table
+
+8. ADMIN REQUESTS PAGE
+Filter/search controls
+Parent, child, hospital and vaccine columns
+Preferred date/time
+Approve and deny actions
+
+9. ADMIN INVENTORY PAGE
+Hospital/Vaccine stock table
+Available dose totals
+Vaccine summary cards
+Search and filter controls

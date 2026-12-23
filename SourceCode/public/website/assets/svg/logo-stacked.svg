@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 128" role="img" aria-labelledby="hchaStackedTitle">
+  <title id="hchaStackedTitle">Hamdam Child Health Alliance, stacked logo</title>
+  <g transform="translate(38 6)">
+    <path d="M32 0 52 8v18c0 14-9 23-20 28C21 49 12 40 12 26V8Z"
+          fill="none" stroke="#1F4E5F" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M21 32c0-7 4.9-12 11-12s11 5 11 12"
+          fill="none" stroke="#6B8F71" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="32" cy="25" r="4.2" fill="#B5793A"/>
+    <path d="M19 39c3.2-4.6 7.9-7 13-7s9.8 2.4 13 7"
+          fill="none" stroke="#1F4E5F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="70" y="88" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="21" font-weight="600" fill="#22313A">Hamdam</text>
+  <text x="70" y="105" text-anchor="middle" font-family="'Source Sans 3', 'Segoe UI', sans-serif" font-size="7.6" font-weight="600" letter-spacing="1.9" fill="#5B6770">CHILD HEALTH ALLIANCE</text>
+</svg>

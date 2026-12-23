@@ -1,0 +1,8 @@
+SourceCode/.env
+SourceCode/node_modules/
+SourceCode/vendor/
+SourceCode/storage/logs/laravel.log
+SourceCode/database/database.sqlite
+SourceCode/.phpunit.result.cache
+SourceCode/bootstrap/cache/*.tmp
+SourceCode/toArray())

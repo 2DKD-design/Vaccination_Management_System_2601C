@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simple Line Icons Gallery</title>
+    <link rel="stylesheet" href="icons/simple-line-icons/css/simple-line-icons.css">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: #293042;
+            background: #f5f7fb;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        main {
+            width: min(1200px, calc(100% - 32px));
+            margin: 40px auto;
+        }
+
+        header {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 24px;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        header p {
+            margin: 0;
+            color: #6b7280;
+        }
+
+        input {
+            width: min(280px, 100%);
+            padding: 10px 12px;
+            border: 1px solid #d5dae3;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        #icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .icon-card {
+            display: flex;
+            min-height: 100px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 14px 8px;
+            border: 1px solid #e3e7ee;
+            border-radius: 8px;
+            background: #fff;
+            text-align: center;
+        }
+
+        .icon-card i {
+            color: #7571f9;
+            font-size: 26px;
+        }
+
+        .icon-card code {
+            color: #4b5563;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        #empty-state {
+            color: #6b7280;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                align-items: stretch;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>Simple Line Icons</h1>
+                <p id="icon-count">All icon classes from this theme's local stylesheet.</p>
+            </div>
+            <input id="icon-search" type="search" placeholder="Filter icons..." aria-label="Filter icons">
+        </header>
+        <section id="icon-grid" aria-label="Icon gallery"></section>
+        <p id="empty-state" hidden>No matching icons.</p>
+    </main>
+
+    <script>
+        const iconNames = [
+            "icon-user", "icon-people", "icon-user-female", "icon-user-follow", "icon-user-following",
+            "icon-user-unfollow", "icon-login", "icon-logout", "icon-emotsmile", "icon-phone",
+            "icon-call-end", "icon-call-in", "icon-call-out", "icon-map", "icon-location-pin",
+            "icon-direction", "icon-directions", "icon-compass", "icon-layers", "icon-menu",
+            "icon-list", "icon-options-vertical", "icon-options", "icon-arrow-down", "icon-arrow-left",
+            "icon-arrow-right", "icon-arrow-up", "icon-arrow-up-circle", "icon-arrow-left-circle",
+            "icon-arrow-right-circle", "icon-arrow-down-circle", "icon-check", "icon-clock", "icon-plus",
+            "icon-close", "icon-trophy", "icon-screen-smartphone", "icon-screen-desktop", "icon-plane",
+            "icon-notebook", "icon-mustache", "icon-mouse", "icon-magnet", "icon-energy", "icon-disc",
+            "icon-cursor", "icon-cursor-move", "icon-crop", "icon-chemistry", "icon-speedometer",
+            "icon-shield", "icon-screen-tablet", "icon-magic-wand", "icon-hourglass", "icon-graduation",
+            "icon-ghost", "icon-game-controller", "icon-fire", "icon-eyeglass", "icon-envelope-open",
+            "icon-envelope-letter", "icon-bell", "icon-badge", "icon-anchor", "icon-wallet", "icon-vector",
+            "icon-speech", "icon-puzzle", "icon-printer", "icon-present", "icon-playlist", "icon-pin",
+            "icon-picture", "icon-handbag", "icon-globe-alt", "icon-globe", "icon-folder-alt", "icon-folder",
+            "icon-film", "icon-feed", "icon-drop", "icon-drawar", "icon-docs", "icon-doc", "icon-diamond",
+            "icon-cup", "icon-calculator", "icon-bubbles", "icon-briefcase", "icon-book-open",
+            "icon-basket-loaded", "icon-basket", "icon-bag", "icon-action-undo", "icon-action-redo",
+            "icon-wrench", "icon-umbrella", "icon-trash", "icon-tag", "icon-support", "icon-frame",
+            "icon-size-fullscreen", "icon-size-actual", "icon-shuffle", "icon-share-alt", "icon-share",
+            "icon-rocket", "icon-question", "icon-pie-chart", "icon-pencil", "icon-note", "icon-loop",
+            "icon-home", "icon-grid", "icon-graph", "icon-microphone", "icon-music-tone-alt",
+            "icon-music-tone", "icon-earphones-alt", "icon-earphones", "icon-equalizer", "icon-like",
+            "icon-dislike", "icon-control-start", "icon-control-rewind", "icon-control-play",
+            "icon-control-pause", "icon-control-forward", "icon-control-end", "icon-volume-1",
+            "icon-volume-2", "icon-volume-off", "icon-calender", "icon-bulb", "icon-chart", "icon-ban",
+            "icon-bubble", "icon-camrecorder", "icon-camera", "icon-cloud-download", "icon-cloud-upload",
+            "icon-envelope", "icon-eye", "icon-flag", "icon-heart", "icon-info", "icon-key", "icon-link",
+            "icon-lock", "icon-lock-open", "icon-magnifier", "icon-magnifier-add", "icon-magnifier-remove",
+            "icon-paper-clip", "icon-paper-plane", "icon-power", "icon-refresh", "icon-reload",
+            "icon-settings", "icon-star", "icon-symble-female", "icon-symbol-male", "icon-target",
+            "icon-credit-card", "icon-paypal", "icon-social-tumblr", "icon-social-twitter",
+            "icon-social-facebook", "icon-social-instagram", "icon-social-linkedin", "icon-social-pintarest",
+            "icon-social-github", "icon-social-gplus", "icon-social-reddit", "icon-social-skype",
+            "icon-social-dribbble", "icon-social-behance", "icon-social-foursqare", "icon-social-soundcloud",
+            "icon-social-spotify", "icon-social-stumbleupon", "icon-social-youtube", "icon-social-dropbox"
+        ];
+
+        const grid = document.getElementById("icon-grid");
+        const search = document.getElementById("icon-search");
+        const count = document.getElementById("icon-count");
+        const emptyState = document.getElementById("empty-state");
+
+        function renderIcons(query = "") {
+            const matchingNames = iconNames.filter((name) => name.includes(query.trim().toLowerCase()));
+            grid.replaceChildren(...matchingNames.map((name) => {
+                const card = document.createElement("div");
+                card.className = "icon-card";
+
+                const icon = document.createElement("i");
+                icon.className = name;
+                icon.setAttribute("aria-hidden", "true");
+
+                const label = document.createElement("code");
+                label.textContent = `.${name}`;
+
+                card.append(icon, label);
+                return card;
+            }));
+
+            count.textContent = `${matchingNames.length} of ${iconNames.length} icon classes`;
+            emptyState.hidden = matchingNames.length > 0;
+        }
+
+        search.addEventListener("input", () => renderIcons(search.value));
+        renderIcons();
+    </script>
+</body>
+</html>

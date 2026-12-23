@@ -1,0 +1,120 @@
+erDiagram
+    direction LR
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role
+        bigint hospital_id FK "nullable, unique"
+    }
+
+    HOSPITALS {
+        bigint id PK
+        string name
+        string email
+        string phone
+        string status
+    }
+
+    PARENT_PROFILES {
+        bigint id PK
+        bigint user_id FK "unique"
+        string phone
+        string address
+        string district
+    }
+
+    CHILDREN {
+        bigint id PK
+        bigint parent_profile_id FK
+        string name
+        date date_of_birth
+        string gender
+        string medical_notes
+    }
+
+    VACCINES {
+        bigint id PK
+        string name UK
+        string description
+    }
+
+    HOSPITAL_VACCINE_STOCKS {
+        bigint id PK
+        bigint hospital_id FK
+        bigint vaccine_id FK
+        uint quantity
+        uint doses_used
+        date expiration_date "nullable"
+    }
+
+    APPOINTMENT_REQUESTS {
+        bigint id PK
+        bigint parent_profile_id FK
+        bigint hospital_id FK
+        bigint child_id FK "nullable"
+        bigint vaccine_id FK
+        bigint decided_by FK "nullable, references users"
+        date preferred_date
+        string preferred_time
+        string status
+        text decision_note
+    }
+
+    APPOINTMENTS {
+        bigint id PK
+        bigint appointment_request_id FK "nullable, unique"
+        bigint hospital_id FK
+        bigint child_id FK
+        bigint vaccine_id FK
+        date appointment_date
+        string appointment_time
+        string status
+    }
+
+    VACCINATION_RECORDS {
+        bigint id PK
+        bigint child_id FK
+        bigint vaccine_id FK
+        bigint hospital_id FK "nullable"
+        bigint appointment_id FK "nullable"
+        string status
+        date recorded_on
+        string note
+    }
+
+    NOTIFICATIONS {
+        uuid id PK
+        string type
+        string notifiable_type
+        bigint notifiable_id
+        text data
+        timestamp read_at "nullable"
+    }
+
+    USERS ||--o| PARENT_PROFILES : "user_id"
+    HOSPITALS o|--o| USERS : "users.hospital_id (unique)"
+    PARENT_PROFILES ||--o{ CHILDREN : "parent_profile_id"
+
+    PARENT_PROFILES ||--o{ APPOINTMENT_REQUESTS : "parent_profile_id"
+    HOSPITALS ||--o{ APPOINTMENT_REQUESTS : "hospital_id"
+    CHILDREN o|--o{ APPOINTMENT_REQUESTS : "child_id (nullable)"
+    VACCINES ||--o{ APPOINTMENT_REQUESTS : "vaccine_id"
+    USERS o|--o{ APPOINTMENT_REQUESTS : "decided_by (nullable)"
+
+    APPOINTMENT_REQUESTS o|--o| APPOINTMENTS : "appointment_request_id (nullable, unique)"
+    HOSPITALS ||--o{ APPOINTMENTS : "hospital_id"
+    CHILDREN ||--o{ APPOINTMENTS : "child_id"
+    VACCINES ||--o{ APPOINTMENTS : "vaccine_id"
+
+    HOSPITALS ||--o{ HOSPITAL_VACCINE_STOCKS : "hospital_id"
+    VACCINES ||--o{ HOSPITAL_VACCINE_STOCKS : "vaccine_id"
+
+    CHILDREN ||--o{ VACCINATION_RECORDS : "child_id"
+    VACCINES ||--o{ VACCINATION_RECORDS : "vaccine_id"
+    HOSPITALS o|--o{ VACCINATION_RECORDS : "hospital_id (nullable)"
+    APPOINTMENTS o|--o{ VACCINATION_RECORDS : "appointment_id (nullable)"
+
+    %% Notifications use Laravel's polymorphic notifiable columns; the app currently sends them to users.
