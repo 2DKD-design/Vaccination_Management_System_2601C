@@ -1,0 +1,5 @@
+Vaccination Management System - Submission Links
+
+GitHub repository: https://github.com/2DKD-design/Vaccination_Management_System_2601C
+Live app URL (provisional; deployment not yet completed or tested): https://vms-2601c.wuaze.com
+MediaFire project ZIP: https://www.mediafire.com/file/8e6iorqrynhmifj/Vaccination_Management_System_2601C.zip/file
